@@ -2,14 +2,13 @@ package dev.twinblade.weapon;
 
 import dev.twinblade.TwinbladeContent;
 import yesman.epicfight.api.collider.MultiOBBCollider;
+import yesman.epicfight.api.ex_cap.provider.ProviderConditional;
 import yesman.epicfight.registry.deferred.holders.DeferredMoveset;
 import yesman.epicfight.registry.entries.EpicFightAttributes;
 import yesman.epicfight.registry.entries.EpicFightSounds;
 import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
-import yesman.epicfight.world.capabilities.item.CapabilityItem;
 import yesman.epicfight.world.capabilities.item.CapabilityItem.Styles;
-import yesman.epicfight.world.capabilities.item.Style;
 import yesman.epicfight.world.capabilities.item.WeaponCapability;
 import yesman.epicfight.world.capabilities.item.WeaponCategory;
 
@@ -56,18 +55,23 @@ public final class TwinbladeWeaponDefinitions {
                         EpicFightAttributes.MAX_STRIKES,
                         EpicFightAttributes.getMaxStrikesModifier(5)
                 )
-                .styleProvider(patch -> resolveStyle(patch, useExtendedCombo))
+                // Replaces deprecated styleProvider: CUSTOM (priority 7) before DEFAULT (0).
+                .addConditionals(
+                        ProviderConditional.createCustom(
+                                TwinbladeStyles.EXTENDED_COMBO,
+                                patch -> extendedComboActive(patch, useExtendedCombo),
+                                false
+                        ),
+                        ProviderConditional.createDefault(Styles.TWO_HAND, false)
+                )
                 .addMoveset(Styles.TWO_HAND, baseMoveset)
                 .addMoveset(TwinbladeStyles.EXTENDED_COMBO, extendedMoveset);
     }
 
-    private static Style resolveStyle(
+    private static boolean extendedComboActive(
             LivingEntityPatch<?> patch,
             Predicate<PlayerPatch<?>> useExtendedCombo
     ) {
-        if (patch instanceof PlayerPatch<?> player && useExtendedCombo.test(player)) {
-            return TwinbladeStyles.EXTENDED_COMBO;
-        }
-        return Styles.TWO_HAND;
+        return patch instanceof PlayerPatch<?> player && useExtendedCombo.test(player);
     }
 }
