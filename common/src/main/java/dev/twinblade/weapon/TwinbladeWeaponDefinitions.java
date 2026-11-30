@@ -32,7 +32,8 @@ public final class TwinbladeWeaponDefinitions {
     }
 
     /**
-     * @param useExtendedCombo when true for the player, selects the extended
+     * @param useExtendedCombo when true for the player (skill equipped and
+     *                         enabled in a passive slot), selects the extended
      *                         moveset (auto.001–011); otherwise base (001–005)
      */
     public static WeaponCapability.Builder create(

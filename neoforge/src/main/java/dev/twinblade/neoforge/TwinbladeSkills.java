@@ -19,7 +19,8 @@ public final class TwinbladeSkills {
             );
 
     /**
-     * Learnable PASSIVE. Skill Book teaches it; {@code hasLearned} unlocks auto.006–011.
+     * Learnable PASSIVE. Skill Book teaches it; equipping it in a passive slot
+     * (enabled) unlocks auto.006–011. {@code hasLearned} alone is not enough.
      */
     public static final DeferredHolder<Skill, TwinbladeExtendedComboSkill> EXTENDED_COMBO =
             REGISTRY.register(TwinbladeContent.EXTENDED_COMBO_SKILL_ID, key ->

@@ -25,7 +25,7 @@ Give commands (creative / commands):
 ```
 
 - `Twinblade Discipline` — a passive Epic Fight skill that grants +20% attack speed while equipped by the moveset.
-- `Extended Combo` (`twinblade:extended_combo`) — learnable PASSIVE; Skill Book item title is “Skill Book” / «Книга навыков», skill subtitle “Extended Combo” / «Расширенное комбо». Learning unlocks auto.006–011 (finisher 011 is multi-hit and waits for clip end before the next combo).
+- `Extended Combo` (`twinblade:extended_combo`) — learnable PASSIVE; Skill Book item title is “Skill Book” / «Книга навыков», skill subtitle “Extended Combo” / «Расширенное комбо». Equipping it in a passive skill slot (enabled) unlocks auto.006–011; learned-but-unequipped does not (finisher 011 is multi-hit and waits for clip end before the next combo).
 - English, Russian, Spanish, German, French, and Simplified Chinese translations.
 
 ### Extended combo skill book
