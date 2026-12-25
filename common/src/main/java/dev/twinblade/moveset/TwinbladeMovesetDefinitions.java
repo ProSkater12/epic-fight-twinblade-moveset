@@ -1,10 +1,14 @@
 package dev.twinblade.moveset;
 
+import dev.twinblade.TwinbladeContent;
+import dev.twinblade.weapon.TwinbladeStyles;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import yesman.epicfight.api.animation.LivingMotions;
 import yesman.epicfight.api.ex_cap.data.Moveset;
 import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.skill.Skill;
+import yesman.epicfight.world.capabilities.item.Style;
 
 /**
  * Shared Twinblade moveset definition. Loader adapters only register the result.
@@ -59,6 +63,30 @@ public final class TwinbladeMovesetDefinitions {
     @Deprecated
     public static Moveset.Builder create(Holder<Skill> passiveSkill) {
         return createBase(passiveSkill);
+    }
+
+    /**
+     * Same style-to-moveset mapping the weapon capability registers:
+     * {@link TwinbladeStyles#EXTENDED_COMBO} uses {@link #createExtended},
+     * every other style uses {@link #createBase}.
+     */
+    public static Moveset.Builder createForStyle(Style style, Holder<Skill> passiveSkill) {
+        if (style == TwinbladeStyles.EXTENDED_COMBO) {
+            return createExtended(passiveSkill);
+        }
+        return createBase(passiveSkill);
+    }
+
+    /**
+     * Ground combo hits only. Epic Fight {@code ComboAttacks} reserves the last
+     * two {@code addComboAttacks} slots for dash and air slash.
+     */
+    public static int groundComboHitCount(Moveset.Builder builder) {
+        Moveset moveset = builder.build(ResourceLocation.fromNamespaceAndPath(
+                TwinbladeContent.MOD_ID,
+                "ground_combo_count"
+        ));
+        return moveset.getComboAttackAnimations().size() - 2;
     }
 
     private static Moveset.Builder livingAndMount(Holder<Skill> passiveSkill) {
