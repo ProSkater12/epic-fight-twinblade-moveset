@@ -11,7 +11,9 @@ import java.util.function.Predicate;
 
 /**
  * Production style choice for twinblades: {@link Styles#TWO_HAND} by default,
- * {@link TwinbladeStyles#EXTENDED_COMBO} when the extended-combo predicate is true.
+ * {@link TwinbladeStyles#EXTENDED_COMBO} when the extended-combo predicate is true,
+ * {@link TwinbladeStyles#ENDLESS_ONSLAUGHT} when the endless-onslaught predicate is true
+ * (it takes precedence over extended combo).
  * Weapon registration and unit tests share these conditionals.
  */
 public final class TwinbladeStyleSelection {
@@ -26,6 +28,35 @@ public final class TwinbladeStyleSelection {
                 patch -> extendedComboActive(patch, useExtendedCombo),
                 false
         );
+    }
+
+    /**
+     * Production conditionals. Both CUSTOM conditionals share a priority, so the
+     * extended-combo gate yields to endless onslaught explicitly.
+     */
+    public static ProviderConditional.Builder[] conditionals(
+            Predicate<PlayerPatch<?>> useExtendedCombo,
+            Predicate<PlayerPatch<?>> useEndlessOnslaught
+    ) {
+        return gatedConditionals(
+                patch -> extendedComboActive(patch, useExtendedCombo),
+                patch -> extendedComboActive(patch, useEndlessOnslaught)
+        );
+    }
+
+    private static ProviderConditional.Builder[] gatedConditionals(
+            Predicate<LivingEntityPatch<?>> extended,
+            Predicate<LivingEntityPatch<?>> endless
+    ) {
+        return new ProviderConditional.Builder[] {
+                ProviderConditional.createCustom(TwinbladeStyles.ENDLESS_ONSLAUGHT, endless, false),
+                ProviderConditional.createCustom(
+                        TwinbladeStyles.EXTENDED_COMBO,
+                        patch -> !endless.test(patch) && extended.test(patch),
+                        false
+                ),
+                twoHandDefaultConditional()
+        };
     }
 
     public static ProviderConditional.Builder twoHandDefaultConditional() {
@@ -63,6 +94,18 @@ public final class TwinbladeStyleSelection {
                 ).build(),
                 twoHandDefaultConditional().build()
         );
+        return provider.getStyle(null);
+    }
+
+    /** Style chosen when both gates have already been evaluated. */
+    public static Style resolveFromGates(boolean extendedComboEnabled, boolean endlessOnslaughtEnabled) {
+        CoreWeaponCapabilityProvider provider = new CoreWeaponCapabilityProvider();
+        for (ProviderConditional.Builder conditional : gatedConditionals(
+                patch -> extendedComboEnabled,
+                patch -> endlessOnslaughtEnabled
+        )) {
+            provider.addConditional(conditional.build());
+        }
         return provider.getStyle(null);
     }
 

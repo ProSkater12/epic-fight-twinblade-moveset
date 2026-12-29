@@ -45,6 +45,21 @@ public final class TwinbladeItems {
                     )
             );
 
+    /** EF Skill Book pre-loaded with {@link TwinbladeSkills#ENDLESS_ONSLAUGHT}. */
+    public static final DeferredItem<SkillBookItem> ENDLESS_ONSLAUGHT_SKILLBOOK =
+            REGISTRY.registerItem(
+                    TwinbladeContent.ENDLESS_ONSLAUGHT_SKILLBOOK_ID,
+                    properties -> new SkillBookItem(
+                            properties
+                                    .rarity(Rarity.RARE)
+                                    .stacksTo(1)
+                                    .component(
+                                            EpicFightDataComponentTypes.SKILL.get(),
+                                            TwinbladeSkills.ENDLESS_ONSLAUGHT
+                                    )
+                    )
+            );
+
     public static final DeferredItem<?>[] ALL = {
             WOODEN_TWINBLADES,
             STONE_TWINBLADES,
@@ -52,7 +67,8 @@ public final class TwinbladeItems {
             IRON_TWINBLADES,
             DIAMOND_TWINBLADES,
             NETHERITE_TWINBLADES,
-            EXTENDED_COMBO_SKILLBOOK
+            EXTENDED_COMBO_SKILLBOOK,
+            ENDLESS_ONSLAUGHT_SKILLBOOK
     };
 
     private TwinbladeItems() {

@@ -9,6 +9,9 @@
     "skill.twinblade.twinblade_discipline":  "Discipline des lames jumelles",
     "skill.twinblade.twinblade_discipline.tooltip":  "Augmente la vitesse d\u0027attaque de 20 % lorsque ce moveset est actif.",
     "item.twinblade.extended_combo_skillbook":  "Livre de compétences",
+    "item.twinblade.endless_onslaught_skillbook":  "Livre de compétences",
     "skill.twinblade.extended_combo":  "Combo étendu",
-    "skill.twinblade.extended_combo.tooltip":  "Apprendre cette compétence allonge le combo automatique avec des frappes supplémentaires (auto.006–011)."
+    "skill.twinblade.extended_combo.tooltip":  "Apprendre cette compétence allonge le combo automatique avec des frappes supplémentaires (auto.006–011).",
+    "skill.twinblade.endless_onslaught":  "Assaut sans fin",
+    "skill.twinblade.endless_onslaught.tooltip":  "Apprendre cette compétence fait boucler le combo automatique à l'infini après les cinq premières frappes (auto.006–009, auto.repeat.006)."
 }

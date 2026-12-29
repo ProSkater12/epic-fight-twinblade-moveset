@@ -26,6 +26,7 @@ Give commands (creative / commands):
 
 - `Twinblade Discipline` — a passive Epic Fight skill that grants +20% attack speed while equipped by the moveset.
 - `Extended Combo` (`twinblade:extended_combo`) — learnable PASSIVE; Skill Book item title is “Skill Book” / «Книга навыков», skill subtitle “Extended Combo” / «Расширенное комбо». Equipping it in a passive skill slot (enabled) unlocks auto.006–011; learned-but-unequipped does not (finisher 011 is multi-hit and waits for clip end before the next combo).
+- `Endless Onslaught` (`twinblade:endless_onslaught`) — learnable PASSIVE, «Бесконечный натиск». While equipped and enabled, the ground combo is auto.001–005 followed by an endless loop of auto.006–009 and `auto.repeat.006`. It takes precedence when `Extended Combo` is also on.
 - English, Russian, Spanish, German, French, and Simplified Chinese translations.
 
 ### Extended combo skill book
@@ -42,6 +43,10 @@ Craft: book + any `#twinblade:twinblades`. Right-click the book → learn like a
 |-------|------|
 | Skill icon (EF convention) | `assets/twinblade/textures/gui/skills/passive/extended_combo.png` |
 | Skill book item icon | `assets/twinblade/textures/item/extended_combo_skillbook.png` |
+| Endless Onslaught skill icon | `assets/twinblade/textures/gui/skills/passive/endless_onslaught.png` |
+| Endless Onslaught skill book icon | `assets/twinblade/textures/item/endless_onslaught_skillbook.png` |
+
+Endless Onslaught book: `/give @s twinblade:endless_onslaught_skillbook`, or craft book + any `#twinblade:twinblades` + redstone.
 
 Book *screen* UI uses Epic Fight’s own `epicfight:textures/gui/screen/skillbook.png` (not ours).
 

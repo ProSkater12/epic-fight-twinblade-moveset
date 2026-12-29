@@ -17,7 +17,9 @@ public final class TwinbladeWeaponPresets {
                     TwinbladeWeaponCategories.TWINBLADE,
                     TwinbladeMovesets.TWINBLADE,
                     TwinbladeMovesets.TWINBLADE_EXTENDED,
-                    TwinbladeWeaponPresets::isExtendedComboEnabled
+                    TwinbladeMovesets.TWINBLADE_ENDLESS,
+                    TwinbladeWeaponPresets::isExtendedComboEnabled,
+                    TwinbladeWeaponPresets::isEndlessOnslaughtEnabled
             )
     );
 
@@ -31,6 +33,14 @@ public final class TwinbladeWeaponPresets {
      */
     static boolean isExtendedComboEnabled(PlayerPatch<?> player) {
         return player.getSkillContainerFor(TwinbladeSkills.EXTENDED_COMBO.get())
+                .filter(container -> !container.isDisabled())
+                .map(SkillContainer::hasSkill)
+                .orElse(false);
+    }
+
+    /** Same equipped-and-enabled rule as {@link #isExtendedComboEnabled}. */
+    static boolean isEndlessOnslaughtEnabled(PlayerPatch<?> player) {
+        return player.getSkillContainerFor(TwinbladeSkills.ENDLESS_ONSLAUGHT.get())
                 .filter(container -> !container.isDisabled())
                 .map(SkillContainer::hasSkill)
                 .orElse(false);

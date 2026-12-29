@@ -1,6 +1,7 @@
 package dev.twinblade.weapon;
 
 import dev.twinblade.TwinbladeContent;
+import dev.twinblade.moveset.TwinbladeEndlessCombo;
 import yesman.epicfight.api.collider.MultiOBBCollider;
 import yesman.epicfight.registry.deferred.holders.DeferredMoveset;
 import yesman.epicfight.registry.entries.EpicFightAttributes;
@@ -32,12 +33,16 @@ public final class TwinbladeWeaponDefinitions {
      * @param useExtendedCombo when true for the player (skill equipped and
      *                         enabled in a passive slot), selects the extended
      *                         moveset (auto.001–011); otherwise base (001–005)
+     * @param useEndlessOnslaught same gate for the looping moveset; wins over
+     *                         {@code useExtendedCombo} when both are true
      */
     public static WeaponCapability.Builder create(
             WeaponCategory category,
             DeferredMoveset baseMoveset,
             DeferredMoveset extendedMoveset,
-            Predicate<PlayerPatch<?>> useExtendedCombo
+            DeferredMoveset endlessMoveset,
+            Predicate<PlayerPatch<?>> useExtendedCombo,
+            Predicate<PlayerPatch<?>> useEndlessOnslaught
     ) {
         return WeaponCapability.builder()
                 .category(category)
@@ -46,7 +51,7 @@ public final class TwinbladeWeaponDefinitions {
                 .hitSound(EpicFightSounds.BLADE_HIT)
                 .canBePlacedOffhand(false)
                 .reach(TwinbladeContent.TWINBLADE_REACH)
-                // COMMON so max_strikes applies for BOTH TWO_HAND and EXTENDED_COMBO.
+                // COMMON so max_strikes applies for every twinblade style.
                 // Style-keyed attrs only land when getStyle() matches that key; sword uses common.
                 .addStyleAttibutes(
                         Styles.COMMON,
@@ -54,11 +59,10 @@ public final class TwinbladeWeaponDefinitions {
                         EpicFightAttributes.getMaxStrikesModifier(5)
                 )
                 // Replaces deprecated styleProvider: CUSTOM (priority 7) before DEFAULT (0).
-                .addConditionals(
-                        TwinbladeStyleSelection.extendedComboConditional(useExtendedCombo),
-                        TwinbladeStyleSelection.twoHandDefaultConditional()
-                )
+                .addConditionals(TwinbladeStyleSelection.conditionals(useExtendedCombo, useEndlessOnslaught))
+                .comboCounterHandler(TwinbladeEndlessCombo.HANDLER)
                 .addMoveset(Styles.TWO_HAND, baseMoveset)
-                .addMoveset(TwinbladeStyles.EXTENDED_COMBO, extendedMoveset);
+                .addMoveset(TwinbladeStyles.EXTENDED_COMBO, extendedMoveset)
+                .addMoveset(TwinbladeStyles.ENDLESS_ONSLAUGHT, endlessMoveset);
     }
 }

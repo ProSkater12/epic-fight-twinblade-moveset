@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "twinblade:item/endless_onslaught_skillbook"
+  }
+}
