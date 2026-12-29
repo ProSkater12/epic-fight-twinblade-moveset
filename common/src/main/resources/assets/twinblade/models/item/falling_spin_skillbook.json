@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "twinblade:item/falling_spin_skillbook"
+  }
+}

@@ -60,6 +60,21 @@ public final class TwinbladeItems {
                     )
             );
 
+    /** EF Skill Book pre-loaded with {@link TwinbladeSkills#FALLING_SPIN}. */
+    public static final DeferredItem<SkillBookItem> FALLING_SPIN_SKILLBOOK =
+            REGISTRY.registerItem(
+                    TwinbladeContent.FALLING_SPIN_SKILLBOOK_ID,
+                    properties -> new SkillBookItem(
+                            properties
+                                    .rarity(Rarity.RARE)
+                                    .stacksTo(1)
+                                    .component(
+                                            EpicFightDataComponentTypes.SKILL.get(),
+                                            TwinbladeSkills.FALLING_SPIN
+                                    )
+                    )
+            );
+
     public static final DeferredItem<?>[] ALL = {
             WOODEN_TWINBLADES,
             STONE_TWINBLADES,
@@ -68,7 +83,8 @@ public final class TwinbladeItems {
             DIAMOND_TWINBLADES,
             NETHERITE_TWINBLADES,
             EXTENDED_COMBO_SKILLBOOK,
-            ENDLESS_ONSLAUGHT_SKILLBOOK
+            ENDLESS_ONSLAUGHT_SKILLBOOK,
+            FALLING_SPIN_SKILLBOOK
     };
 
     private TwinbladeItems() {

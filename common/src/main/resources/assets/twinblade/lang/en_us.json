@@ -7,11 +7,14 @@
   "item.twinblade.netherite-twinblades": "Netherite Twinblades",
   "item.twinblade.extended_combo_skillbook": "Skill Book",
   "item.twinblade.endless_onslaught_skillbook": "Skill Book",
+  "item.twinblade.falling_spin_skillbook": "Skill Book",
   "weapon_category.twinblade.twinblade": "Twinblade",
   "skill.twinblade.twinblade_discipline": "Twinblade Discipline",
   "skill.twinblade.twinblade_discipline.tooltip": "Increases attack speed by 20% while this moveset is active.",
   "skill.twinblade.extended_combo": "Extended Combo",
   "skill.twinblade.extended_combo.tooltip": "Learning this skill extends the twinblade auto-attack combo with additional strikes (auto.006–011).",
   "skill.twinblade.endless_onslaught": "Endless Onslaught",
-  "skill.twinblade.endless_onslaught.tooltip": "Learning this skill makes the twinblade auto-attack combo loop endlessly after the first five hits (auto.006–009, auto.repeat.006)."
+  "skill.twinblade.endless_onslaught.tooltip": "Learning this skill makes the twinblade auto-attack combo loop endlessly after the first five hits (auto.006–009, auto.repeat.006).",
+  "skill.twinblade.falling_spin": "Falling Spin",
+  "skill.twinblade.falling_spin.tooltip": "Hold attack while falling to strike with the twinblade overhead and fall slowly for up to 10 seconds. 5 second cooldown after it ends."
 }

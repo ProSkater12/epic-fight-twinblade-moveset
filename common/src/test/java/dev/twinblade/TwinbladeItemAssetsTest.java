@@ -74,6 +74,25 @@ class TwinbladeItemAssetsTest {
         assertResource(ASSETS + "animmodels/animations/twinblade.auto.repeat.006.json");
     }
 
+    @Test
+    void fallingSpinSkillBookAssetsExist() {
+        String id = TwinbladeContent.FALLING_SPIN_SKILLBOOK_ID;
+        assertResource(ASSETS + "models/item/" + id + ".json");
+        assertResource(ASSETS + "textures/item/" + id + ".png");
+    }
+
+    @Test
+    void fallingSpinSkillIconExists() {
+        assertResource(ASSETS + "textures/gui/skills/mover/" + TwinbladeContent.FALLING_SPIN_SKILL_ID + ".png");
+    }
+
+    @Test
+    void fallingSpinAnimationAndParametersExist() {
+        assertResource(ASSETS + "animmodels/animations/twinblade.skill.falling_spin.json");
+        assertResource("data/" + TwinbladeContent.MOD_ID + "/skill_parameters/"
+                + TwinbladeContent.FALLING_SPIN_SKILL_ID + ".json");
+    }
+
     private static void assertResource(String path) {
         URL url = TwinbladeItemAssetsTest.class.getClassLoader().getResource(path);
         assertNotNull(url, () -> "Missing classpath resource: " + path);

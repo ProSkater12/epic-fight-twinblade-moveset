@@ -10,8 +10,11 @@
     "skill.twinblade.twinblade_discipline.tooltip":  "Aumenta la velocidad de ataque un 20% mientras este moveset está activo.",
     "item.twinblade.extended_combo_skillbook":  "Libro de habilidades",
     "item.twinblade.endless_onslaught_skillbook":  "Libro de habilidades",
+    "item.twinblade.falling_spin_skillbook":  "Libro de habilidades",
     "skill.twinblade.extended_combo":  "Combo extendido",
     "skill.twinblade.extended_combo.tooltip":  "Aprender esta habilidad alarga el combo automático con golpes adicionales (auto.006–011).",
     "skill.twinblade.endless_onslaught":  "Embestida interminable",
-    "skill.twinblade.endless_onslaught.tooltip":  "Aprender esta habilidad hace que el combo automático se repita sin fin tras los cinco primeros golpes (auto.006–009, auto.repeat.006)."
+    "skill.twinblade.endless_onslaught.tooltip":  "Aprender esta habilidad hace que el combo automático se repita sin fin tras los cinco primeros golpes (auto.006–009, auto.repeat.006).",
+    "skill.twinblade.falling_spin":  "Giro en caída",
+    "skill.twinblade.falling_spin.tooltip":  "Mantén el ataque mientras caes para golpear con la hoja doble sobre la cabeza y caer lentamente hasta 10 segundos. Enfriamiento de 5 segundos al terminar."
 }

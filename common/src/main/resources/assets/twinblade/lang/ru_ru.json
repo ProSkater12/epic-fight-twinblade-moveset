@@ -7,11 +7,14 @@
   "item.twinblade.netherite-twinblades": "Незеритовые спаренные клинки",
   "item.twinblade.extended_combo_skillbook": "Книга навыков",
   "item.twinblade.endless_onslaught_skillbook": "Книга навыков",
+  "item.twinblade.falling_spin_skillbook": "Книга навыков",
   "weapon_category.twinblade.twinblade": "Спаренные клинки",
   "skill.twinblade.twinblade_discipline": "Стиль спаренных клинков",
   "skill.twinblade.twinblade_discipline.tooltip": "Увеличивает скорость атаки на 20%, пока активен этот мувсет.",
   "skill.twinblade.extended_combo": "Расширенное комбо",
   "skill.twinblade.extended_combo.tooltip": "Изучение этого навыка удлиняет автокомбо спаренных клинков дополнительными ударами (auto.006–011).",
   "skill.twinblade.endless_onslaught": "Бесконечный натиск",
-  "skill.twinblade.endless_onslaught.tooltip": "Изучение этого навыка делает автокомбо спаренных клинков бесконечным: после первых пяти ударов цикл повторяется (auto.006–009, auto.repeat.006)."
+  "skill.twinblade.endless_onslaught.tooltip": "Изучение этого навыка делает автокомбо спаренных клинков бесконечным: после первых пяти ударов цикл повторяется (auto.006–009, auto.repeat.006).",
+  "skill.twinblade.falling_spin": "Вращение в падении",
+  "skill.twinblade.falling_spin.tooltip": "Удерживайте атаку в падении, чтобы наносить удары спаренными клинками над головой и медленно падать до 10 секунд. Перезарядка 5 секунд после окончания."
 }

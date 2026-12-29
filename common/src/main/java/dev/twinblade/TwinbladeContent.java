@@ -47,6 +47,11 @@ public final class TwinbladeContent {
 
     public static final String ENDLESS_ONSLAUGHT_SKILLBOOK_ID = "endless_onslaught_skillbook";
 
+    /** Learnable mover: overhead spin with Slow Falling while falling. */
+    public static final String FALLING_SPIN_SKILL_ID = "falling_spin";
+
+    public static final String FALLING_SPIN_SKILLBOOK_ID = "falling_spin_skillbook";
+
     public static final Moveset TWINBLADE_MOVESET = new Moveset(
             "twinblade",
             "twinblade-auto+spear-fallback",

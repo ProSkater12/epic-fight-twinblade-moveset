@@ -10,8 +10,11 @@
     "skill.twinblade.twinblade_discipline.tooltip":  "此招式组生效时，攻击速度提高 20%。",
     "item.twinblade.extended_combo_skillbook":  "技能书",
     "item.twinblade.endless_onslaught_skillbook":  "技能书",
+    "item.twinblade.falling_spin_skillbook":  "技能书",
     "skill.twinblade.extended_combo":  "扩展连招",
     "skill.twinblade.extended_combo.tooltip":  "学习此技能后，双刃战枪自动连招将追加额外攻击（auto.006–011）。",
     "skill.twinblade.endless_onslaught":  "无尽猛攻",
-    "skill.twinblade.endless_onslaught.tooltip":  "学习此技能后，双刃战枪自动连招在前五击之后将无限循环（auto.006–009、auto.repeat.006）。"
+    "skill.twinblade.endless_onslaught.tooltip":  "学习此技能后，双刃战枪自动连招在前五击之后将无限循环（auto.006–009、auto.repeat.006）。",
+    "skill.twinblade.falling_spin":  "坠落回旋",
+    "skill.twinblade.falling_spin.tooltip":  "下落时按住攻击键，用举过头顶的双刃战枪攻击并缓慢下落，最多持续10秒。结束后冷却5秒。"
 }

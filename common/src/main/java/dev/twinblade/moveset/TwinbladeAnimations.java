@@ -45,6 +45,7 @@ public final class TwinbladeAnimations {
     public static AnimationAccessor<ComboAttackAnimation> AUTO_010;
     public static AnimationAccessor<ComboAttackAnimation> AUTO_011;
     public static AnimationAccessor<ComboAttackAnimation> AUTO_REPEAT_006;
+    public static AnimationAccessor<FallingSpinAnimation> FALLING_SPIN;
 
     private TwinbladeAnimations() {
     }
@@ -91,6 +92,9 @@ public final class TwinbladeAnimations {
         // of the blades; the hit covers the fastest part of that turn.
         AUTO_REPEAT_006 = builder.nextAccessor("twinblade.auto.repeat.006", accessor ->
                 spin(accessor, 0.18F, 0.36F, 0.48F));
+        // One 0.5 s revolution of the blades above the raised hands, looped while the skill is active.
+        FALLING_SPIN = builder.nextAccessor("twinblade.skill.falling_spin", accessor ->
+                new FallingSpinAnimation(accessor, Armatures.BIPED));
     }
 
     private static ComboAttackAnimation fastAuto(

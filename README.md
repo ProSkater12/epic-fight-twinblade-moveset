@@ -27,6 +27,7 @@ Give commands (creative / commands):
 - `Twinblade Discipline` — a passive Epic Fight skill that grants +20% attack speed while equipped by the moveset.
 - `Extended Combo` (`twinblade:extended_combo`) — learnable PASSIVE; Skill Book item title is “Skill Book” / «Книга навыков», skill subtitle “Extended Combo” / «Расширенное комбо». Equipping it in a passive skill slot (enabled) unlocks auto.006–011; learned-but-unequipped does not (finisher 011 is multi-hit and waits for clip end before the next combo).
 - `Endless Onslaught` (`twinblade:endless_onslaught`) — learnable PASSIVE, «Бесконечный натиск». While equipped and enabled, the ground combo is auto.001–005 followed by an endless loop of auto.006–009 and `auto.repeat.006`. It takes precedence when `Extended Combo` is also on.
+- `Falling Spin` (`twinblade:falling_spin`) — prototype learnable MOVER, «Вращение в падении». Hold attack while falling with a twinblade for up to 10 seconds of Slow Falling. Deals 0.5× damage every 0.5 s. Free to use, with a 5 second cooldown after it ends. Book: `/give @s twinblade:falling_spin_skillbook`, or craft book + any `#twinblade:twinblades` + feather.
 - English, Russian, Spanish, German, French, and Simplified Chinese translations.
 
 ### Extended combo skill book

@@ -4,6 +4,7 @@ import dev.twinblade.TwinbladeContent;
 import dev.twinblade.skill.TwinbladeDisciplineSkill;
 import dev.twinblade.skill.TwinbladeEndlessOnslaughtSkill;
 import dev.twinblade.skill.TwinbladeExtendedComboSkill;
+import dev.twinblade.skill.TwinbladeFallingSpinSkill;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import yesman.epicfight.registry.EpicFightRegistries;
@@ -35,6 +36,12 @@ public final class TwinbladeSkills {
     public static final DeferredHolder<Skill, TwinbladeEndlessOnslaughtSkill> ENDLESS_ONSLAUGHT =
             REGISTRY.register(TwinbladeContent.ENDLESS_ONSLAUGHT_SKILL_ID, key ->
                     PassiveSkill.createPassiveBuilder(TwinbladeEndlessOnslaughtSkill::new).build(key)
+            );
+
+    /** Learnable MOVER. Hold attack while falling; 5 s cooldown after it ends. */
+    public static final DeferredHolder<Skill, TwinbladeFallingSpinSkill> FALLING_SPIN =
+            REGISTRY.register(TwinbladeContent.FALLING_SPIN_SKILL_ID, key ->
+                    TwinbladeFallingSpinSkill.createFallingSpinBuilder().build(key)
             );
 
     private TwinbladeSkills() {
