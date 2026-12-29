@@ -2,6 +2,7 @@ package dev.twinblade.neoforge;
 
 import dev.twinblade.TwinbladeContent;
 import dev.twinblade.skill.TwinbladeDisciplineSkill;
+import dev.twinblade.skill.TwinbladeEndlessOnslaughtSkill;
 import dev.twinblade.skill.TwinbladeExtendedComboSkill;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -25,6 +26,15 @@ public final class TwinbladeSkills {
     public static final DeferredHolder<Skill, TwinbladeExtendedComboSkill> EXTENDED_COMBO =
             REGISTRY.register(TwinbladeContent.EXTENDED_COMBO_SKILL_ID, key ->
                     PassiveSkill.createPassiveBuilder(TwinbladeExtendedComboSkill::new).build(key)
+            );
+
+    /**
+     * Learnable PASSIVE. Equipping it (enabled) loops auto.006–009 + auto.repeat.006
+     * after auto.001–005.
+     */
+    public static final DeferredHolder<Skill, TwinbladeEndlessOnslaughtSkill> ENDLESS_ONSLAUGHT =
+            REGISTRY.register(TwinbladeContent.ENDLESS_ONSLAUGHT_SKILL_ID, key ->
+                    PassiveSkill.createPassiveBuilder(TwinbladeEndlessOnslaughtSkill::new).build(key)
             );
 
     private TwinbladeSkills() {

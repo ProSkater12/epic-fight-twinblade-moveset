@@ -21,7 +21,8 @@ import yesman.epicfight.world.capabilities.item.Style;
  * {@code [auto...], dash, airSlash} — the last two slots are reserved.
  *
  * Base moveset: auto.001–005. Extended moveset: auto.001–011 (unlocked when the
- * player has learned {@code twinblade:extended_combo}).
+ * player has learned {@code twinblade:extended_combo}). Endless moveset:
+ * auto.001–009 + auto.repeat.006, looping back to 006 ({@link TwinbladeEndlessCombo}).
  */
 public final class TwinbladeMovesetDefinitions {
     private TwinbladeMovesetDefinitions() {
@@ -59,6 +60,24 @@ public final class TwinbladeMovesetDefinitions {
                 );
     }
 
+    public static Moveset.Builder createEndless(Holder<Skill> passiveSkill) {
+        return livingAndMount(passiveSkill)
+                .addComboAttacks(
+                        TwinbladeAnimations.AUTO_001,
+                        TwinbladeAnimations.AUTO_002,
+                        TwinbladeAnimations.AUTO_003,
+                        TwinbladeAnimations.AUTO_004,
+                        TwinbladeAnimations.AUTO_005,
+                        TwinbladeAnimations.AUTO_006,
+                        TwinbladeAnimations.AUTO_007,
+                        TwinbladeAnimations.AUTO_008,
+                        TwinbladeAnimations.AUTO_009,
+                        TwinbladeAnimations.AUTO_REPEAT_006,
+                        Animations.SPEAR_DASH,
+                        Animations.SPEAR_TWOHAND_AIR_SLASH
+                );
+    }
+
     /** @deprecated use {@link #createBase} */
     @Deprecated
     public static Moveset.Builder create(Holder<Skill> passiveSkill) {
@@ -67,10 +86,14 @@ public final class TwinbladeMovesetDefinitions {
 
     /**
      * Same style-to-moveset mapping the weapon capability registers:
+     * {@link TwinbladeStyles#ENDLESS_ONSLAUGHT} uses {@link #createEndless},
      * {@link TwinbladeStyles#EXTENDED_COMBO} uses {@link #createExtended},
      * every other style uses {@link #createBase}.
      */
     public static Moveset.Builder createForStyle(Style style, Holder<Skill> passiveSkill) {
+        if (style == TwinbladeStyles.ENDLESS_ONSLAUGHT) {
+            return createEndless(passiveSkill);
+        }
         if (style == TwinbladeStyles.EXTENDED_COMBO) {
             return createExtended(passiveSkill);
         }

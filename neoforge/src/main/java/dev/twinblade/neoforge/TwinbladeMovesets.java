@@ -18,6 +18,11 @@ public final class TwinbladeMovesets {
             () -> TwinbladeMovesetDefinitions.createExtended(TwinbladeSkills.TWINBLADE_DISCIPLINE)
     );
 
+    public static final DeferredMoveset TWINBLADE_ENDLESS = REGISTRY.registerMoveset(
+            TwinbladeContent.TWINBLADE_ENDLESS_MOVESET_ID,
+            () -> TwinbladeMovesetDefinitions.createEndless(TwinbladeSkills.TWINBLADE_DISCIPLINE)
+    );
+
     private TwinbladeMovesets() {
     }
 }

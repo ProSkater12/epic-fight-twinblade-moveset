@@ -57,6 +57,23 @@ class TwinbladeItemAssetsTest {
         assertResource(ASSETS + "textures/item/" + id + "-gui.png");
     }
 
+    @Test
+    void endlessOnslaughtSkillBookAssetsExist() {
+        String id = TwinbladeContent.ENDLESS_ONSLAUGHT_SKILLBOOK_ID;
+        assertResource(ASSETS + "models/item/" + id + ".json");
+        assertResource(ASSETS + "textures/item/" + id + ".png");
+    }
+
+    @Test
+    void endlessOnslaughtSkillIconExists() {
+        assertResource(ASSETS + "textures/gui/skills/passive/" + TwinbladeContent.ENDLESS_ONSLAUGHT_SKILL_ID + ".png");
+    }
+
+    @Test
+    void repeat006AnimationExists() {
+        assertResource(ASSETS + "animmodels/animations/twinblade.auto.repeat.006.json");
+    }
+
     private static void assertResource(String path) {
         URL url = TwinbladeItemAssetsTest.class.getClassLoader().getResource(path);
         assertNotNull(url, () -> "Missing classpath resource: " + path);

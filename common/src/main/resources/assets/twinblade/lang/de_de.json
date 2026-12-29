@@ -9,6 +9,9 @@
     "skill.twinblade.twinblade_discipline":  "Zwillingsklingen-Disziplin",
     "skill.twinblade.twinblade_discipline.tooltip":  "Erhöht die Angriffsgeschwindigkeit um 20 %, solange dieses Moveset aktiv ist.",
     "item.twinblade.extended_combo_skillbook":  "Fertigkeitsbuch",
+    "item.twinblade.endless_onslaught_skillbook":  "Fertigkeitsbuch",
     "skill.twinblade.extended_combo":  "Erweiterte Kombo",
-    "skill.twinblade.extended_combo.tooltip":  "Das Erlernen dieser Fähigkeit verlängert die Auto-Kombo um zusätzliche Treffer (auto.006–011)."
+    "skill.twinblade.extended_combo.tooltip":  "Das Erlernen dieser Fähigkeit verlängert die Auto-Kombo um zusätzliche Treffer (auto.006–011).",
+    "skill.twinblade.endless_onslaught":  "Endloser Ansturm",
+    "skill.twinblade.endless_onslaught.tooltip":  "Das Erlernen dieser Fähigkeit lässt die Auto-Kombo nach den ersten fünf Treffern endlos weiterlaufen (auto.006–009, auto.repeat.006)."
 }

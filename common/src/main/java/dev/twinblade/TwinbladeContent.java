@@ -42,6 +42,11 @@ public final class TwinbladeContent {
 
     public static final String EXTENDED_COMBO_SKILLBOOK_ID = "extended_combo_skillbook";
 
+    /** Learnable passive: auto.001–005, then auto.006–009 + auto.repeat.006 forever. */
+    public static final String ENDLESS_ONSLAUGHT_SKILL_ID = "endless_onslaught";
+
+    public static final String ENDLESS_ONSLAUGHT_SKILLBOOK_ID = "endless_onslaught_skillbook";
+
     public static final Moveset TWINBLADE_MOVESET = new Moveset(
             "twinblade",
             "twinblade-auto+spear-fallback",
@@ -49,6 +54,8 @@ public final class TwinbladeContent {
     );
 
     public static final String TWINBLADE_EXTENDED_MOVESET_ID = "twinblade_extended";
+
+    public static final String TWINBLADE_ENDLESS_MOVESET_ID = "twinblade_endless";
 
     private TwinbladeContent() {
     }

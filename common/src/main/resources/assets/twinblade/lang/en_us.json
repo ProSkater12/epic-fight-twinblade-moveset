@@ -6,9 +6,12 @@
   "item.twinblade.diamond-twinblades": "Diamond Twinblades",
   "item.twinblade.netherite-twinblades": "Netherite Twinblades",
   "item.twinblade.extended_combo_skillbook": "Skill Book",
+  "item.twinblade.endless_onslaught_skillbook": "Skill Book",
   "weapon_category.twinblade.twinblade": "Twinblade",
   "skill.twinblade.twinblade_discipline": "Twinblade Discipline",
   "skill.twinblade.twinblade_discipline.tooltip": "Increases attack speed by 20% while this moveset is active.",
   "skill.twinblade.extended_combo": "Extended Combo",
-  "skill.twinblade.extended_combo.tooltip": "Learning this skill extends the twinblade auto-attack combo with additional strikes (auto.006–011)."
+  "skill.twinblade.extended_combo.tooltip": "Learning this skill extends the twinblade auto-attack combo with additional strikes (auto.006–011).",
+  "skill.twinblade.endless_onslaught": "Endless Onslaught",
+  "skill.twinblade.endless_onslaught.tooltip": "Learning this skill makes the twinblade auto-attack combo loop endlessly after the first five hits (auto.006–009, auto.repeat.006)."
 }
