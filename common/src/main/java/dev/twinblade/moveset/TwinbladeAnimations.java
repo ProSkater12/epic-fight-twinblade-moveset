@@ -87,9 +87,10 @@ public final class TwinbladeAnimations {
         AUTO_010 = builder.nextAccessor("twinblade.auto.010", accessor ->
                 combo(accessor, 0.22F, 0.65F, 0.76F));
         AUTO_011 = builder.nextAccessor("twinblade.auto.011", TwinbladeAnimations::finisher011);
-        // 0.3 s sweep from the end of 009 back to the start of 006; the blade is fastest mid-clip.
+        // 0.6 s (36 frames) from the end of 009 back to the start of 006, with one full turn
+        // of the blades; the hit covers the fastest part of that turn.
         AUTO_REPEAT_006 = builder.nextAccessor("twinblade.auto.repeat.006", accessor ->
-                spin(accessor, 0.10F, 0.18F, 0.19F));
+                spin(accessor, 0.18F, 0.36F, 0.48F));
     }
 
     private static ComboAttackAnimation fastAuto(
